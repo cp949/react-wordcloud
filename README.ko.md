@@ -159,6 +159,33 @@ Pull Request를 통한 기여를 환영한다.
 8. 브랜치 푸시 (`git push origin feature/amazing-feature`)
 9. Pull Request 생성
 
+### npm 배포
+
+[`release.yml`](.github/workflows/release.yml)은 `v*` 태그를 GitHub에 push하면 실행된다.
+`main`에 포함된 커밋인지, 태그가 `v<packages/react-wordcloud/package.json의 version>`과 일치하는지 확인한다.
+린트·포맷 검사·빌드·타입 검사·테스트를 통과한 tarball을 npm에 공개 배포한다.
+
+첫 배포 전에 npm의 `@cp949/react-wordcloud` 패키지 Settings에서 GitHub Actions Trusted Publisher를 등록한다.
+
+| 항목 | 값 |
+| --- | --- |
+| Organization or user | `cp949` |
+| Repository | `react-wordcloud` |
+| Workflow filename | `release.yml` |
+| Environment name | 비움 |
+| Allowed actions | `npm publish` 허용 |
+
+배포할 버전으로 패키지의 `version`을 올려 `main`에 반영한다.
+다음은 `1.0.4`의 예시다. 마지막 명령이 npm 공개 배포를 시작한다.
+
+```bash
+git fetch origin main
+git tag v1.0.4 origin/main
+git push origin refs/tags/v1.0.4
+```
+
+GitHub Actions에서 `Release` 실행 결과를 보고 `npm view @cp949/react-wordcloud@1.0.4 version`으로 게시 여부를 확인한다.
+
 ---
 
 ## 📄 라이선스
